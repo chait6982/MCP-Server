@@ -3,12 +3,12 @@ from typing import Dict, List, Optional, Any
 from fastmcp import FastMCP
 from tavily import TavilyClient
 
-TAVILY_API_KEY = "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"
+ TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 if not TAVILY_API_KEY:
     raise ValueError("Please set the TAVILY_API_KEY environment variable.")
 
-tavily = TavilyClient(api_key=TAVILY_API_KEY)  # Tavily SDK client :contentReference[oaicite:4]{index=4}
-mcp = FastMCP(name="MarketIntel")              # FastMCP server scaffold :contentReference[oaicite:5]{index=5}
+ tavily = TavilyClient(api_key=TAVILY_API_KEY)  # Tavily SDK client
+   mcp = FastMCP(name="MarketIntel")              # FastMCP server scaffold
 
 def _tsearch(query: str, **kw) -> Dict[str, Any]:
     resp = tavily.search(query=query, **kw)
