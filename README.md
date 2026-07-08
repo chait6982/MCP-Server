@@ -20,11 +20,11 @@ n8n Agent (Gemini) ⇄ MCP Protocol ⇄ MarketIntel Server ⇄ Tavily Search/Ext
 | `list_competitors` | Competitor mapping incl. upstart challengers, by category/region |
 | `product_portfolio` | Portfolio mapping + deep content extraction from product pages |
 | `pricing_snapshot` | Pricing intelligence by region/currency |
-| *(+1 more — fill in)* | |
+|  `recent_news_pulse` | Recent news scan for a company over a configurable window (default 30 days) |
 
 **Resources** — `resource://market/topics`: curated research topic list agents can pull as context
 
-**Prompts** — reusable research prompt template(s)
+**Prompts** — `competitor_analysis_prompt`: reusable competitor-analysis prompt template, parameterised by company, region and category
 
 ## Why MCP?
 
