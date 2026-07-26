@@ -3,12 +3,12 @@ from typing import Dict, List, Optional, Any
 from fastmcp import FastMCP
 from tavily import TavilyClient
 
- TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 if not TAVILY_API_KEY:
     raise ValueError("Please set the TAVILY_API_KEY environment variable.")
 
- tavily = TavilyClient(api_key=TAVILY_API_KEY)  # Tavily SDK client
-   mcp = FastMCP(name="MarketIntel")              # FastMCP server scaffold
+tavily = TavilyClient(api_key=TAVILY_API_KEY)  # Tavily SDK client
+mcp = FastMCP(name="MarketIntel")              # FastMCP server scaffold
 
 def _tsearch(query: str, **kw) -> Dict[str, Any]:
     resp = tavily.search(query=query, **kw)
@@ -79,9 +79,10 @@ def competitor_analysis_prompt(company: str, region: str = "", category: str = "
 
 def main():
     print("\n Starting MarketIntel MCP Server...")
-    mcp.run(transport="sse")  # or "stdio" if you prefer
+    mcp.run(transport="sse", host="0.0.0.0", port=8000)  # or "stdio" if you prefer
 
 if __name__ == "__main__":
     main()
+
 
 
