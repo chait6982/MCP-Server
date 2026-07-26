@@ -42,3 +42,23 @@ Desktop, n8n, custom agents) can consume the same tools with zero code changes.
 ## Built with
 
 Python · FastMCP · Tavily (advanced search + extract) · n8n · Google Gemini
+
+## Run with Docker
+
+The server ships with a `Dockerfile` and `docker-compose.yml`, so it runs identically on any machine with Docker installed — no local Python setup required.
+
+```bash
+docker compose up --build
+```
+
+The MCP endpoint is then reachable at `http://localhost:8000/sse` for any MCP client. The n8n Research Agent workflow points its MCP Client node at this URL.
+
+Stop with `docker compose down`.
+
+### Notes
+
+- **Secrets stay out of the image.** `TAVILY_API_KEY` is injected at runtime from a local `.env` file; `.dockerignore` excludes `.env` from the build context entirely, and `.gitignore` keeps it out of version control.
+- **The server binds `0.0.0.0`, not localhost.** Inside a container, binding to `127.0.0.1` makes the service unreachable from the host even with the port published — `server.py` is configured accordingly.
+- **Dependencies install in their own layer** before the source is copied, so editing code doesn't trigger a full reinstall on rebuild.
+
+Verified end-to-end: `curl -i http://localhost:8000/sse` returns `200 OK` with `content-type: text/event-stream` and an MCP endpoint handshake.
